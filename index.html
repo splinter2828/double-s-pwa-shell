@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Double S Transport</title>
+  <meta name="theme-color" content="#1f4e79">
+  <meta name="description" content="Launch Double S Transport.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://cdn.jsdelivr.net/gh/splinter2828/Logo2@main/Double%20S%20Logo2Icon2.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="https://cdn.jsdelivr.net/gh/splinter2828/Logo2@main/Double%20S%20Logo2Icon2.png">
+  <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/splinter2828/Logo2@main/Double%20S%20Logo2Icon2.png">
+  <style>
+    :root {
+      --bg: #020617;
+      --panel: #0f172a;
+      --panel-2: #16243d;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #1f4e79;
+      --accent-2: #d6a03d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(214, 160, 61, 0.18), transparent 32%),
+        linear-gradient(180deg, #020617 0%, #08111f 100%);
+      color: var(--text);
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: min(100%, 520px);
+      padding: 28px 24px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(9, 15, 27, 0.96) 100%);
+      border: 1px solid rgba(214, 160, 61, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .logo {
+      width: 108px;
+      height: 108px;
+      border-radius: 24px;
+      display: block;
+      margin: 0 auto 18px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+      background: #fff;
+      object-fit: cover;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      color: var(--accent-2);
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .actions {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 14px 16px;
+      border: 0;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, #1f4e79, #153a5c);
+    }
+
+    .btn-secondary {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .note {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img
+      class="logo"
+      src="https://cdn.jsdelivr.net/gh/splinter2828/Logo2@main/Double%20S%20Logo2Icon2.png"
+      alt="Double S Transport logo"
+    >
+    <h1>Double S Transport</h1>
+    <p>Install this shortcut shell on Android, then tap Open App to launch the live Double S Transport web app.</p>
+    <div class="actions">
+      <a class="btn btn-primary" id="openAppLink" href="https://script.google.com/a/macros/doublestransport.com/s/AKfycbxad9CZ5L0jMjMX4jTvaPaNhGbVlAR9wYNz1GwWXWd49GhmGug2k4xcRqcG1vwXefwCKQ/exec">Open App</a>
+      <button class="btn btn-secondary" id="installBtn" type="button" hidden>Install App</button>
+    </div>
+    <div class="note">If Android only shows Add to Home screen, install this page instead of the Apps Script URL.</div>
+  </main>
+  <script>
+    const APP_URL = 'https://script.google.com/a/macros/doublestransport.com/s/AKfycbxad9CZ5L0jMjMX4jTvaPaNhGbVlAR9wYNz1GwWXWd49GhmGug2k4xcRqcG1vwXefwCKQ/exec';
+    const installBtn = document.getElementById('installBtn');
+    let deferredPrompt = null;
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js').catch(function(error) {
+          console.error('Service worker registration failed', error);
+        });
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', function(event) {
+      event.preventDefault();
+      deferredPrompt = event;
+      installBtn.hidden = false;
+    });
+
+    installBtn.addEventListener('click', async function() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.hidden = true;
+    });
+
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+      window.setTimeout(function() {
+        window.location.replace(APP_URL);
+      }, 900);
+    }
+  </script>
+</body>
+</html>

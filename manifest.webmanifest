@@ -1,0 +1,24 @@
+{
+  "name": "Double S Transport",
+  "short_name": "Double S",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#1f4e79",
+  "description": "Launch shell for the Double S Transport web app.",
+  "icons": [
+    {
+      "src": "https://cdn.jsdelivr.net/gh/splinter2828/Logo2@main/Double%20S%20Logo2Icon2.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/splinter2828/Logo2@main/Double%20S%20Logo2Icon2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
